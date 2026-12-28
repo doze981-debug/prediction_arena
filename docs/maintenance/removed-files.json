@@ -1,0 +1,72 @@
+[
+  {
+    "Path": ".uv-cache",
+    "Files": 33597,
+    "LogicalBytes": 5138216158.0
+  },
+  {
+    "Path": ".mypy_cache",
+    "Files": 3,
+    "LogicalBytes": 60334309.0
+  },
+  {
+    "Path": ".pytest_cache",
+    "Files": 5,
+    "LogicalBytes": 2202.0
+  },
+  {
+    "Path": ".ruff_cache",
+    "Files": 6,
+    "LogicalBytes": 1630.0
+  },
+  {
+    "Path": "__pycache__",
+    "Files": 1,
+    "LogicalBytes": 20175.0
+  },
+  {
+    "Path": "src/mdq_benchmark/__pycache__",
+    "Files": 14,
+    "LogicalBytes": 91990.0
+  },
+  {
+    "Path": "tests/__pycache__",
+    "Files": 5,
+    "LogicalBytes": 62281.0
+  },
+  {
+    "Path": "scripts/__pycache__",
+    "Files": 1,
+    "LogicalBytes": 10411.0
+  },
+  {
+    "Path": "tmp",
+    "Files": 19,
+    "LogicalBytes": 3735254.0
+  },
+  {
+    "Path": "models",
+    "Files": 0,
+    "LogicalBytes": null
+  },
+  {
+    "Path": "data/synthetic",
+    "Files": 3,
+    "LogicalBytes": 245879.0
+  },
+  {
+    "Path": "results/synthetic-07af08cb1c8699cb",
+    "Files": 20,
+    "LogicalBytes": 1606016.0
+  },
+  {
+    "Path": "reports/synthetic-07af08cb1c8699cb",
+    "Files": 2,
+    "LogicalBytes": 5177799.0
+  },
+  {
+    "Path": "reports/notebook_audit.json",
+    "Files": 1,
+    "LogicalBytes": 107.0
+  }
+]

@@ -1,0 +1,7 @@
+harness:
+  path: C:/Users/doze9/Desktop/dozendev.it/Agent-harness-v1.2/dozen-agent-harness
+  profile: python
+mandatory: [trust, scope, secrets, filesystem, git]
+skills:
+  auto: true
+

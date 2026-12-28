@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mdquantlab-forecast-benchmark"
+version = "0.1.0"
+description = "Local, reproducible forecasting arena and long/cash backtester"
+requires-python = ">=3.12"
+dependencies = [
+  "numpy>=2.1,<3", "pandas>=2.2,<3", "pyarrow>=18,<24",
+  "scikit-learn>=1.6,<2", "scipy>=1.14,<2", "PyYAML>=6,<7",
+  "yfinance>=0.2.54,<1", "huggingface-hub>=0.34,<2",
+  "plotly>=6,<7", "streamlit>=1.45,<2",
+  "exchange-calendars>=4.8,<5", "xgboost>=3,<4", "lightgbm>=4.6,<5",
+]
+
+[project.scripts]
+mdqb = "mdq_benchmark.cli:main"
+
+[project.optional-dependencies]
+foundation = [
+  "torch>=2.8", "timesfm[torch]>=3.0,<4", "chronos-forecasting>=2.2,<3",
+  "timestral @ git+https://github.com/mistralai/timestral.git",
+]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.12,<1", "mypy>=1.15,<2", "pandas-stubs", "types-PyYAML"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mdq_benchmark"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.mypy]
+files = ["src/mdq_benchmark"]
+ignore_missing_imports = true
+check_untyped_defs = true
+

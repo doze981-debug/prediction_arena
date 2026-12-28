@@ -1,0 +1,21 @@
+name: prediction-arena
+services:
+  arena:
+    build: .
+    init: true
+    ports:
+      - "127.0.0.1:8510:8501"
+    volumes:
+      - ./data:/app/data
+      - D:/modelli-llm/prediction-arena:/models
+      - ./results:/app/results
+      - ./reports:/app/reports
+    restart: unless-stopped
+    environment:
+      MDQB_MODEL_DIR: /models
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health')"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+

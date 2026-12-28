@@ -1,0 +1,137 @@
+{
+  "title": "Foundation model e previsioni di mercato",
+  "subtitle": "Script da leggere e scaletta del video MDQuantLab",
+  "chapters": [
+    {
+      "title": "Apertura",
+      "screen": "Volto in camera. Poi mostrare la dashboard con le sezioni Qualità predittiva e Trading operativo. Non aprire subito la classifica dei rendimenti.",
+      "overlay": "Dieci concorrenti sullo stesso storico",
+      "paragraphs": [
+        "Ho messo quattro foundation model per le serie temporali a confronto con modelli di machine learning classici e due riferimenti molto semplici. La domanda era capire se, sull'S&P 500, questi modelli riuscissero a produrre previsioni migliori e se quelle previsioni potessero essere utili per una strategia di trading.",
+        "Il risultato richiede di separare bene le due domande. Il modello con l'errore di previsione più basso non coincide con la strategia che ha il rendimento netto più alto. E arrivare primi in una tabella non dimostra automaticamente un vantaggio affidabile.",
+        "Vi mostro come abbiamo costruito l'esperimento, che cosa è emerso e quali limiti dobbiamo considerare prima di attribuire un vincitore."
+      ]
+    },
+    {
+      "title": "I concorrenti e gli input",
+      "screen": "Elenco dei quattro foundation model. Accanto, elenco dei quattro classici e delle due baseline. Mostrare un segmento di 512 sedute senza quotazioni future.",
+      "overlay": "Quattro foundation model più quattro classici più due baseline",
+      "paragraphs": [
+        "I quattro foundation model sono Timestral nelle versioni da ventotto e duecentonove milioni di parametri, TimesFM 3.0 e Chronos-2. Sono modelli specializzati nelle serie temporali: in questo esperimento ricevono una sequenza numerica di prezzi. Il termine foundation model per serie temporali descrive meglio ciò che stiamo provando.",
+        "Li usiamo senza fine-tuning. Per ogni previsione ricevono le ultime cinquecentododici chiusure, circa due anni di sedute, trasformate in logaritmi. Non abbiamo aggiunto notizie, bilanci, VIX o variabili macroeconomiche.",
+        "Dall'altra parte troviamo Ridge, Random Forest, XGBoost e LightGBM. Questi modelli vengono addestrati localmente e ricevono indicatori derivati dai prezzi, come rendimenti recenti, volatilità, momentum e drawdown.",
+        "Infine abbiamo due baseline. Il random walk prevede rendimento zero. L'historical drift usa il rendimento medio giornaliero già osservato. Sono riferimenti importanti: un modello più complesso deve dimostrare di aggiungere qualcosa rispetto a soluzioni tanto semplici."
+      ]
+    },
+    {
+      "title": "Le regole temporali",
+      "screen": "Timeline a tre colori con training iniziale 2010 2017, validation 2018 2019 e test 2020 2026. Evidenziare separatamente il fit finale ML 2010 2019.",
+      "overlay": "Test retrospettivo dal 2020 al 23 novembre 2026",
+      "paragraphs": [
+        "Per i modelli classici, usiamo il periodo dal duemiladieci al duemiladiciassette per il training iniziale. Il duemiladiciotto e il duemiladiciannove servono alla validazione e alla scelta delle soglie operative. Dopo questa fase rifittiamo i classici sui dati disponibili fino alla fine del duemiladiciannove.",
+        "Il test parte nel duemilaventi e arriva al ventitré novembre duemilaventisei. I classici restano congelati durante questo periodo. I foundation model mantengono i loro pesi preaddestrati e ricevono ogni volta una finestra aggiornata della storia disponibile.",
+        "Le previsioni vengono formulate dopo la chiusura del giorno di origine. Gli orizzonti sono una, cinque e dieci sedute, con cinque sedute come confronto principale. Abbiamo escluso dal training le etichette che avrebbero richiesto prezzi successivi al relativo limite temporale.",
+        "Ogni modello viene valutato sulle stesse date. Nel complesso abbiamo cinquantunomilaottocentotrenta previsioni di test. Quel numero comprende più modelli e più orizzonti: a cinque sedute le date di origine per ciascun modello sono mille settecentoventotto, e i loro periodi futuri si sovrappongono."
+      ]
+    },
+    {
+      "title": "Come misuriamo la previsione",
+      "screen": "Aprire Qualità predittiva e selezionare 5 sedute. Mostrare il grafico dei rendimenti previsti e osservati, poi il riferimento random walk.",
+      "overlay": "MAE skill positiva significa meno errore rispetto a random walk",
+      "paragraphs": [
+        "La prima valutazione riguarda la qualità delle previsioni. Il target è il rendimento logaritmico cumulato dell'indice. Misuriamo quanto il rendimento previsto si discosta da quello realizzato, usando soprattutto l'errore assoluto medio, cioè il MAE.",
+        "Lo confrontiamo con il MAE del random walk. Una skill positiva significa che il modello riduce l'errore rispetto a quella baseline. Una skill negativa significa che lo aumenta.",
+        "Una riduzione dell'errore dell'uno per cento non è un rendimento dell'uno per cento e non è la percentuale di previsioni corrette. Sono quantità diverse e nel video le terremo distinte.",
+        "Anche il grafico del livello dei prezzi può essere ingannevole. Prevedere che il prossimo prezzo sia uguale a quello di oggi può produrre una linea apparentemente vicina al mercato, perché il livello di partenza è già noto. Per questo il nostro confronto principale riguarda gli errori sui rendimenti e il miglioramento rispetto alla baseline."
+      ]
+    },
+    {
+      "title": "I risultati predittivi",
+      "screen": "Classifica MAE a 5 sedute. Evidenziare i quattro foundation model e Random Forest. Successivamente mostrare la tabella con i tre orizzonti, senza cambiare il confronto principale.",
+      "overlay": "Risultati descrittivi a cinque sedute",
+      "paragraphs": [
+        "A cinque sedute, Timestral ventotto milioni riduce il MAE di circa l'uno virgola zero sette per cento rispetto al random walk. La versione da duecentonove milioni lo riduce dell'uno virgola zero due per cento. Sono miglioramenti piccoli, e il modello più grande non mostra un vantaggio evidente su quello piccolo in questa configurazione.",
+        "Chronos-2 aumenta invece l'errore di circa il due virgola zero due per cento. TimesFM 3.0 lo aumenta del tre virgola diciannove per cento. Questi numeri descrivono il nostro test sull'S&P 500, con questi input e queste impostazioni.",
+        "Il miglior punteggio osservato a cinque sedute è di Random Forest, con una riduzione del MAE del due virgola zero otto per cento. Tra i foundation model, quindi, i Timestral sono quelli che si comportano meglio su questo criterio.",
+        "Guardando gli altri orizzonti, a una seduta tutti e quattro i foundation model hanno un MAE leggermente o sensibilmente peggiore della baseline. A dieci sedute i Timestral migliorano il MAE di circa il tre per cento. Queste sono analisi secondarie: il confronto principale rimane quello a cinque sedute."
+      ]
+    },
+    {
+      "title": "La direzione e il riferimento sempre rialzista",
+      "screen": "Grafico con due barre a 5 sedute: Timestral 28M 55,96 per cento e previsione sempre rialzo 58,97 per cento. Indicare che la metrica è directional accuracy.",
+      "overlay": "Il riferimento per la direzione conta",
+      "paragraphs": [
+        "Possiamo anche misurare quante volte un modello indovina il segno del rendimento. Qui dobbiamo scegliere un riferimento appropriato, perché nel periodo osservato il mercato non è salito e sceso con la stessa frequenza.",
+        "A cinque sedute, Timestral ventotto milioni indovina la direzione nel cinquantacinque virgola novantasei per cento dei casi. Se guardassimo soltanto il cinquanta per cento, potrebbe sembrare un risultato interessante.",
+        "Ma prevedere sempre un rialzo, sulle stesse date, arriva al cinquantotto virgola novantasette per cento. Timestral non supera quel riferimento sulla sola accuratezza direzionale. Può ridurre leggermente il MAE e, allo stesso tempo, non essere il migliore nel classificare la direzione. Ecco perché dobbiamo nominare sempre la metrica e la baseline a cui ci riferiamo."
+      ]
+    },
+    {
+      "title": "Che cosa significa evidenza insufficiente",
+      "screen": "Mostrare il verdetto predittivo e il riesame statistico. Grafico delle differenze di loss con una linea verticale sullo zero. Non presentare gli intervalli come probabilità che un modello vinca.",
+      "overlay": "Miglior punteggio osservato e superiorità dimostrata sono conclusioni diverse",
+      "paragraphs": [
+        "Random Forest è primo per MAE, ma nel pannello leggiamo evidenza insufficiente. Significa che l'incertezza sulla differenza di errore comprende anche l'assenza di un vantaggio.",
+        "Per stimarla abbiamo ricampionato blocchi di sedute, tenendo conto della dipendenza temporale. Abbiamo riesaminato il confronto principale con centomila repliche bootstrap e mantenuto la correzione per i centotrentacinque confronti previsti tra coppie di modelli e orizzonti.",
+        "Aumentare le repliche rende più preciso il calcolo degli intervalli, ma non aggiunge nuove osservazioni di mercato. I confronti del modello col miglior MAE contro gli altri concorrenti non permettono di dichiarare un vincitore unico con i criteri adottati.",
+        "Questo non prova che i modelli siano equivalenti. Ci dice che l'esperimento, con questo campione e queste differenze, non sostiene una conclusione più forte. La posizione in classifica resta un risultato descrittivo che va letto insieme alla sua incertezza."
+      ]
+    },
+    {
+      "title": "Le fasce di incertezza",
+      "screen": "Tabella delle metriche probabilistiche a 5 sedute. Mostrare nominale 80 per cento, coverage osservata, ampiezza e pinball loss. Inquadrare anche i quantili q10 q50 q90.",
+      "overlay": "La fascia q10 q90 ha copertura nominale dell ottanta per cento",
+      "paragraphs": [
+        "I foundation model producono anche quantili. La mediana è la previsione centrale. La fascia tra il decimo e il novantesimo percentile è un intervallo nominale dell'ottanta per cento.",
+        "A cinque sedute, l'intervallo di Timestral ventotto milioni contiene il risultato realizzato nel settantanove virgola quaranta per cento dei casi. Timestral duecentonove arriva al settantotto virgola cinquantanove, TimesFM al settantotto virgola trentasei e Chronos al settanta virgola quarantatré per cento.",
+        "I primi tre valori sono vicini alla copertura nominale nel campione aggregato. Ma la coverage da sola non basta: un intervallo molto largo può contenere spesso il risultato ed essere poco informativo. Nel report mostriamo anche ampiezza, pinball loss e interval score. E questa verifica complessiva non garantisce la stessa calibrazione in ogni regime di mercato."
+      ]
+    },
+    {
+      "title": "Dalle previsioni alla strategia",
+      "screen": "Passare alla sezione Trading operativo. Mostrare segnale dopo il close, ingresso al successivo open e ribilanciamento ogni 5 sedute. Visualizzare le ipotesi sui costi.",
+      "overlay": "SPY long o liquidità con costi simulati",
+      "paragraphs": [
+        "La seconda valutazione riguarda il trading simulato. I forecast vengono prodotti sull'indice S&P 500, mentre la strategia usa SPY come proxy negoziabile.",
+        "La regola è semplice. Ogni cinque sedute confrontiamo la previsione con una soglia scelta sulla validazione del duemiladiciotto e duemiladiciannove. Se la supera, siamo long; altrimenti restiamo liquidi. Il segnale viene calcolato dopo la chiusura e l'esecuzione avviene all'apertura successiva. Non vendiamo allo scoperto e non usiamo leva.",
+        "La posizione può rimanere aperta tra ribilanciamenti consecutivi. Applichiamo i costi quando cambia l'esposizione: un punto base di commissione e due di slippage per lato, per un totale ipotizzato dello zero virgola zero tre per cento per lato.",
+        "Le soglie e i costi rimangono congelati durante il test. Il rendimento della liquidità è fissato a zero e non includiamo fiscalità. Usiamo prezzi adjusted come proxy del reinvestimento dei dividendi. La simulazione termina il venti novembre duemilaventisei, all'ultimo blocco operativo completo: i confronti con il buy and hold usano le stesse date."
+      ]
+    },
+    {
+      "title": "I risultati del trading simulato",
+      "screen": "Curve equity e tabella trading. Mostrare sempre rendimento totale, CAGR, drawdown e riferimento buy and hold. Evidenziare prima i foundation, poi i classici.",
+      "overlay": "Rendimenti complessivi del periodo dopo i costi simulati",
+      "paragraphs": [
+        "Tra i foundation model, Timestral ventotto milioni ottiene il rendimento complessivo più alto: circa il novantacinque virgola novantaquattro per cento. TimesFM arriva al settantasei virgola cinquantatré, Timestral duecentonove al trentanove virgola cinquantotto e Chronos allo zero virgola cinquantacinque per cento.",
+        "Il buy and hold di SPY, sullo stesso intervallo e con i costi previsti dal simulatore, arriva al centoquarantaquattro virgola ventuno per cento. Quindi tutti e quattro i foundation model restano sotto quel riferimento nella strategia che abbiamo provato.",
+        "Questi sono rendimenti complessivi del periodo, non annuali. Per esempio, il rendimento annualizzato della strategia Timestral ventotto è circa il dieci virgola ventinove per cento, contro il tredici virgola ottantotto del buy and hold.",
+        "Fra le strategie guidate dai forecast, il rendimento totale più alto è di XGBoost, circa il centosessantaquattro virgola settantadue per cento. Random Forest segue con il centosessantatré virgola quarantaquattro. Dunque il primo per rendimento netto differisce dal primo per accuratezza predittiva.",
+        "Il rischio completa il quadro. Timestral ventotto ha un drawdown massimo alle aperture di circa il trentadue virgola sessantaquattro per cento, simile a quello del buy and hold. XGBoost è intorno al ventisei virgola sedici per cento. Nel report leggiamo anche Sharpe, esposizione e numero di operazioni.",
+        "L'ordine per rendimento è descrittivo. Non abbiamo dimostrato una superiorità statistica dei profitti e non stiamo presentando questi numeri come rendimenti ottenuti dal vivo. Il risultato dipende anche dalle soglie, dall'esposizione e dalla regola operativa utilizzata."
+      ]
+    },
+    {
+      "title": "I limiti da dichiarare",
+      "screen": "Scheda con pretraining non certificabile, un solo mercato e configurazione, simulazione semplificata. Mostrare gli identificativi del run e i controlli automatici senza presentarli come certificazione esterna.",
+      "overlay": "Benchmark retrospettivo esplorativo con limiti dichiarati",
+      "paragraphs": [
+        "Il limite più importante riguarda il pretraining. Possiamo impedire che, durante una singola previsione, il nostro codice fornisca quotazioni successive alla data di origine. Non possiamo però certificare che i foundation model non abbiano incontrato quei periodi durante il loro addestramento originario.",
+        "Non abbiamo dimostrato che ci sia contaminazione. Non possiamo nemmeno garantire che il test fosse completamente sconosciuto a quei modelli. Per questo lo definiamo un test retrospettivo con holdout rispetto al nostro sistema locale.",
+        "Inoltre stiamo provando un solo mercato, una rappresentazione dei dati e un contesto di cinquecentododici sedute. I risultati non misurano il massimo potenziale di ciascun modello. Altre configurazioni possono dare risultati diversi e andrebbero selezionate sulla validazione, dichiarando come esplorative le modifiche successive al test.",
+        "Anche il backtest ha limiti: i costi sono ipotesi, la liquidità non rende nulla, i dati sono uno snapshot del provider e il drawdown è misurato alle aperture, senza ricostruire il rischio intraday. Abbiamo eseguito settantaquattro controlli automatici sugli artefatti, oltre ai test del software. Sono verifiche interne, non una certificazione indipendente."
+      ]
+    },
+    {
+      "title": "Conclusione e possibili verifiche successive",
+      "screen": "Due riquadri finali separati. A sinistra qualità predittiva e nessun vincitore supportato. A destra trading simulato e confronto con buy and hold. Chiudere con le possibili verifiche successive.",
+      "overlay": "Un risultato descrittivo non è una promessa operativa",
+      "paragraphs": [
+        "In questo esperimento i Timestral producono i migliori punteggi predittivi del gruppo dei foundation model. Il vantaggio sul random walk, quando compare, è piccolo. Random Forest ha il miglior MAE osservato nel confronto principale, ma non emerge un vincitore unico supportato dai criteri statistici adottati.",
+        "Nella strategia long o liquidità provata qui, tutti e quattro i foundation model restano sotto il buy and hold. XGBoost ha il rendimento netto più alto tra le strategie guidate dai forecast, come risultato descrittivo del backtest.",
+        "Un seguito utile sarebbe verificare la stabilità per anno e regime, misurare la potenza statistica, estendere il confronto a mercati decisi in anticipo e registrare nuove previsioni prima che si realizzino gli esiti. Una prova prospettica aiuterebbe anche ad affrontare il dubbio sul pretraining.",
+        "Il report permette di controllare numeri e regole. La conclusione che mi interessa condividere è questa: l'utilità di questi modelli va misurata sul compito concreto, con una baseline e con l'incertezza ben visibile. Quale verifica vorreste vedere in un eventuale seguito?"
+      ]
+    }
+  ]
+}

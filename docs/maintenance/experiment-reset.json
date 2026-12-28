@@ -1,0 +1,25 @@
+{
+  "Date": "2026-11-25",
+  "Reason": "Reset esperimenti richiesto",
+  "Removed": [
+    "results\\real-b2460616732e1c76",
+    "results\\real-c13fc0547baa7ad2",
+    "results\\real-d9e69373753a0acb",
+    "results\\real-e17cebb9130b2fa2",
+    "reports\\real-b2460616732e1c76",
+    "reports\\real-c13fc0547baa7ad2",
+    "reports\\real-d9e69373753a0acb",
+    "reports\\real-e17cebb9130b2fa2",
+    "reports\\smoke_chronos_2.json",
+    "reports\\smoke_timesfm_3.json",
+    "reports\\smoke_timestral_209m.json",
+    "reports\\smoke_timestral_28m.json"
+  ],
+  "Preserved": [
+    "data",
+    "checkpoint esterni",
+    "codice",
+    "ambiente Python",
+    "documenti storici"
+  ]
+}

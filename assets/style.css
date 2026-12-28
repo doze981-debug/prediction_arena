@@ -1,0 +1,70 @@
+:root {
+  --arena-accent: #62ddcd;
+  --arena-text: #ecece6;
+  --arena-muted: #b6c2c7;
+  --arena-line: #34444d;
+  --arena-trading: #f0b766;
+}
+
+.stApp {
+  background: radial-gradient(ellipse at 94% 0%, #1a3035 0%, transparent 42%), #11191e;
+  color: var(--arena-text);
+  font-family: "Segoe UI", sans-serif;
+}
+
+.block-container { max-width: 1320px; padding-top: 2rem; }
+.eyebrow {
+  color: var(--arena-accent);
+  font: 600 0.75rem/1.5 "Consolas", "Courier New", monospace;
+  letter-spacing: 0.17em;
+  margin-bottom: 0.25rem;
+}
+h1 {
+  font-family: "Georgia", "Times New Roman", serif;
+  letter-spacing: -0.045em;
+  font-size: 3rem;
+  margin-bottom: 0.35rem;
+}
+h2, h3 { letter-spacing: -0.025em; }
+[data-testid="stMarkdownContainer"] p { line-height: 1.6; }
+[data-testid="stCaptionContainer"] { color: var(--arena-muted); }
+[data-testid="stSidebar"] { border-right: 1px solid var(--arena-line); }
+[data-testid="stMetric"] {
+  border-top: 2px solid var(--arena-accent);
+  padding: 1rem 0;
+}
+[data-testid="stMetricValue"] { font-family: "Consolas", "Courier New", monospace; }
+.st-key-forecast_panel, .st-key-trading_panel { min-height: 27rem; padding: 0.35rem; }
+.st-key-forecast_panel { border-top: 3px solid var(--arena-accent); }
+.st-key-trading_panel { border-top: 3px solid var(--arena-trading); }
+.st-key-trading_panel [data-testid="stMetric"] { border-top-color: var(--arena-trading); }
+.st-key-forecast_panel h3 { color: var(--arena-accent); }
+.st-key-trading_panel h3 { color: var(--arena-trading); }
+[data-testid="stRadio"] > div[role="radiogroup"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.15rem;
+  padding: 0.8rem 0 0.1rem;
+}
+[data-testid="stRadio"] label { min-height: 2.75rem; align-items: center; }
+button { min-height: 2.75rem; }
+button:focus-visible, a:focus-visible {
+  outline: 3px solid #f0b766 !important;
+  outline-offset: 3px;
+}
+[data-baseweb="tab-list"] { gap: 1.25rem; border-bottom: 1px solid var(--arena-line); }
+[data-baseweb="tab"] { font-weight: 600; padding-bottom: 0.8rem; }
+[data-testid="stDataFrame"] { border: 1px solid var(--arena-line); }
+
+@media (max-width: 768px) {
+  .block-container { padding: 1.25rem 1rem; }
+  h1 { font-size: 2.5rem !important; }
+  .st-key-forecast_panel, .st-key-trading_panel { min-height: 0; }
+  [data-testid="stRadio"] > div[role="radiogroup"] { gap: 0.25rem 0.7rem; }
+  [data-baseweb="tab-list"] { gap: 0.8rem; overflow-x: auto; }
+  [data-baseweb="tab"] { white-space: nowrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
